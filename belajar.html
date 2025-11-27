@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        section {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background-color: aqua;
+        }
+
+        .foto img {
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="anime">
+        <div class="foto">
+            <img src="boku.png" alt="">
+        </div>
+        <div class="teks">
+            <h1>Anime Boku No Hiro</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam, saepe dolores ab, nam necessitatibus facilis non nobis vel alias error, veritatis fuga explicabo fugit. Reiciendis dolore officia asperiores obcaecati ullam.</p>
+        </div>
+    </section>
+
+    <script>
+        function loadData() {
+            fetch('https://api.jikan.moe/v4/anime?q=新世紀&sfw&limit=6')
+            .then((response) => response.json())
+            .then ((data) => {
+                let output = '';
+                let no = 1;
+                data.data.forEach(el => {
+                    output += `
+                    <div class="anime">
+                        <h2>${no++}. ${el.title}</h2>
+                        <img src="${el.images.jpg.image_url}">
+                            </div>
+                    `;
+                });
+                document.getElementById('anime').innerHTML = output;
+            })
+            .catch(err => console.log("EROR:", err));
+        }
+        loadData();
+    </script>
+    
+</body>
+</html>

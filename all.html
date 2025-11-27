@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="../assets/FASTANIME.png" alt="FASTANIME Logo"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='<h2 style=\'color:white;\'>FAST<span style=\'color:#FF0000;\'>ANIME</span></h2>'">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="#genre">Daftar Genre</a></li>
+                <li><a href="#anime-list-all">Daftar Anime</a></li>
+            </ul>
+        </nav>
+        <div class="right-nav">
+            <input type="text" placeholder="Cari Anime Favoritmu">
+        </div>
+    </header>
+
+    <main>
+        <!-- Genre Section -->
+        <section class="genre-section" id="genre">
+            <h2 class="section-title">LIST GENRE ANIME</h2>
+            <div class="genre-grid">
+                <button class="genre-btn"><span>Comedy</span></button>
+                <button class="genre-btn"><span>Drama</span></button>
+                <button class="genre-btn"><span>Ecchi</span></button>
+                <button class="genre-btn"><span>School</span></button>
+                <button class="genre-btn"><span>Romance</span></button>
+                <button class="genre-btn"><span>Seinen</span></button>
+                <button class="genre-btn"><span>Shounen</span></button>
+                <button class="genre-btn"><span>Mystery</span></button>
+                <button class="genre-btn"><span>Shoujo</span></button>
+                <button class="genre-btn"><span>Fantasy</span></button>
+                <button class="genre-btn"><span>Slice of Life</span></button>
+                <button class="genre-btn"><span>Action</span></button>
+                <button class="genre-btn"><span>Adventure</span></button>
+                <button class="genre-btn"><span>Magic</span></button>
+                <button class="genre-btn"><span>Horror</span></button>
+                <button class="genre-btn"><span>Supernatural</span></button>
+                <button class="genre-btn"><span>Sci-Fi</span></button>
+                <button class="genre-btn"><span>Psychological</span></button>
+                <button class="genre-btn"><span>Historical</span></button>
+                <button class="genre-btn"><span>Thriller</span></button>
+                <button class="genre-btn"><span>Sports</span></button>
+                <button class="genre-btn"><span>Music</span></button>
+                <button class="genre-btn"><span>Mecha</span></button>
+                <button class="genre-btn"><span>Isekai</span></button>
+                <button class="genre-btn"><span>Harem</span></button>
+            </div>
+        </section>
+
+        <section class="kartu" id="anime-list-all">
+            <div class="kartu-judul">
+                <h2>DAFTAR SEMUA ANIME</h2>
+            </div>
+            <div class="bg-kartu">
+                <div class="kartus" id="anime-lists">
+                    <div class="foto">
+                        <img src="../assets/boku.png" alt="">
+                    </div>
+                    <div class="kartu-container">
+                        <div class="isi">
+                            <h3>Anime Boku No Hiro</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam, saepe dolores ab, nam
+                                necessitatibus facilis non nobis vel alias error, veritatis fuga explicabo fugit. Reiciendis
+                                dolore officia asperiores obcaecati ullam.</p>
+                            <a href="" class="tonton">Tonton Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        //    All Anime
+
+        async function loadData() {
+            fetch('https://api.jikan.moe/v4/anime?q=新世紀&sfw')
+                .then((response) => response.json())
+                .then((data) => {
+                    let output = '';
+                    let no = 1;
+                    data.data.forEach(el => {
+                        output += `
+                <div class="kartus" id="anime-card">
+                    <div class="foto">
+                        <img src="${el.images.jpg.image_url}" alt="">
+                    </div>
+                    <div class="kartu-container">
+                        <div class="isi">
+                            <h3>${el.title}</h3>
+                            <p>Score: ${el.score}</p>
+                            <p>${el.synopsis}</p>
+                            <a href="" class="tonton">Tonton Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                    `;
+                    });
+                    document.getElementById('anime-lists').innerHTML = output;
+                })
+                .catch(err => console.log("EROR:", err));
+        }
+        loadData();
+
+        // Tab filtering
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Genre button interaction
+        const genreBtns = document.querySelectorAll('.genre-btn');
+        genreBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Card click
+        const cards = document.querySelectorAll('.anime-card');
+        cards.forEach(card => {
+            card.addEventListener('click', function (e) {
+                if (!e.target.classList.contains('watch-btn')) {
+                    console.log('Card clicked:', this.querySelector('.anime-title').textContent);
+                }
+            });
+        });
+
+        // Watch button
+        const watchBtns = document.querySelectorAll('.watch-btn');
+        watchBtns.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const title = this.closest('.anime-info').querySelector('.anime-title').textContent;
+                alert('Memulai streaming: ' + title);
+            });
+        });
+    </script>
+</body>
+<footer>
+    <div class="footer-decoration"></div>
+
+    <div class="footer-main">
+        <div class="footer-grid">
+            <!-- Brand Section -->
+            <div class="footer-brand">
+                <div class="footer-logo">FAST<span>ANIME</span></div>
+                <p class="footer-tagline">
+                    Platform streaming anime terbaik di Indonesia dengan koleksi terlengkap dan update tercepat.
+                    Nonton anime favoritmu dengan kualitas HD dan subtitle Indonesia berkualitas.
+                </p>
+                <div class="footer-stats">
+                    <div class="stat-box">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Anime Series</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">500K+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul class="footer-links">
+                    <li><a href="">Beranda</a></li>
+                    <li><a href="">Daftar Anime</a></li>
+                    <li><a href="">Jadwal Tayang</a></li>
+                    <li><a href="">Anime Populer</a></li>
+                    <li><a href="">Anime Ongoing</a></li>
+                    <li><a href="">Anime Completed</a></li>
+                    <li><a href="">Request Anime</a></li>
+                </ul>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-section">
+                <h3>Kategori</h3>
+                <ul class="footer-links">
+                    <li><a href="">Action</a></li>
+                    <li><a href="">Romance</a></li>
+                    <li><a href="">Comedy</a></li>
+                    <li><a href="">Fantasy</a></li>
+                    <li><a href="">Isekai</a></li>
+                    <li><a href="">Shounen</a></li>
+                    <li><a href="">Slice of Life</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter & Social -->
+            <div class="footer-section">
+                <h3>Stay Connected</h3>
+                <div class="newsletter-box">
+                    <p class="newsletter-text">
+                        Dapatkan notifikasi anime terbaru dan update eksklusif langsung ke email kamu!
+                    </p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email address" required>
+                        <button type="submit">Subscribe Now</button>
+                    </form>
+                </div>
+                <div class="social-grid">
+                    <a href="#" class="social-btn">Facebook</a>
+                    <a href="#" class="social-btn">Twitter</a>
+                    <a href="#" class="social-btn">Instagram</a>
+                    <a href="#" class="social-btn">Discord</a>
+                    <a href="#" class="social-btn">YouTube</a>
+                    <a href="#" class="social-btn">Telegram</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                &copy; 2024 <span>FASTANIME</span>. All Rights Reserved. Made with passion for anime lovers.
+            </div>
+            <div class="footer-bottom-links">
+                <a href="">Privacy Policy</a>
+                <a href="">Terms of Service</a>
+                <a href="">DMCA</a>
+                <a href="">Contact Us</a>
+                <a href="">About Us</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</html>
